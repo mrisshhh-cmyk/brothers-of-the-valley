@@ -1,0 +1,41 @@
+require("dotenv").config();
+const express = require("express");
+const Razorpay = require("razorpay");
+const path = require("path");
+const app = express();
+app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
+
+const hasKeys = process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET &&
+  !process.env.RAZORPAY_KEY_ID.startsWith("your_");
+const razorpay = hasKeys ? new Razorpay({
+  key_id: process.env.RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_KEY_SECRET
+}) : null;
+
+app.get("/api/config", (_req, res) => {
+  res.json({ paymentsConfigured: !!razorpay, keyId: razorpay ? process.env.RAZORPAY_KEY_ID : null });
+});
+
+app.post("/api/create-order", async (req, res) => {
+  try {
+    if (!razorpay) return res.status(503).json({ error: "Online payments are not configured yet. Please contact us to arrange your booking." });
+    const { amount, packageName, customerName } = req.body || {};
+    const value = Number(amount);
+    if (!Number.isInteger(value) || value < 100 || value > 5000000)
+      return res.status(400).json({ error: "Invalid booking amount." });
+    if (!String(packageName || "").trim() || !String(customerName || "").trim())
+      return res.status(400).json({ error: "Please provide your name and select a tour." });
+    const order = await razorpay.orders.create({
+      amount: value, currency: "INR",
+      receipt: "botv_" + Date.now(),
+      notes: { packageName: String(packageName).slice(0, 100), customerName: String(customerName).slice(0, 100) }
+    });
+    res.json({ orderId: order.id, amount: order.amount, currency: order.currency });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "Could not create payment order. Please try again." });
+  }
+});
+
+app.listen(process.env.PORT || 3000, () => console.log("Brothers of the Valley is running."));
