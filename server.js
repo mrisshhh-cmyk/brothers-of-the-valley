@@ -139,7 +139,14 @@ app.post("/api/create-order", async (req, res) => {
   }
 
 });
+// Srinagar destination page
+app.get("/srinagar-kashmir", (req, res) => {
+  res.sendFile(path.join(__dirname, "srinagar-kashmir", "index.html"));
+});
 
+app.get("/srinagar-kashmir/", (req, res) => {
+  res.sendFile(path.join(__dirname, "srinagar-kashmir", "index.html"));
+});
 app.listen(process.env.PORT || 3000, () => {
 
   console.log("Brothers of the Valley is running.");
