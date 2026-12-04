@@ -27,7 +27,11 @@ app.get("/app.js", (req, res) => {
   res.sendFile(path.join(__dirname, "app.js"));
 
 });
+app.get("/sitemap.xml", (req, res) => {
 
+  res.sendFile(path.join(__dirname, "sitemap.xml"));
+
+});
 const hasKeys =
 
   process.env.RAZORPAY_KEY_ID &&
