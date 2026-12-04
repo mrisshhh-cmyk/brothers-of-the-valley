@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Doodhpathri Kashmir Tour | Brothers of the Valley</title>
+  <meta name="description" content="Explore Doodhpathri in Kashmir with Brothers of the Valley. Discover beautiful green meadows, flowing streams, pine forests and mountain views.">
+
+  <meta name="theme-color" content="#10251c">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f7f7f1;
+      color: #20352a;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: #10251c;
+      color: white;
+      padding: 20px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      color: #d9b978;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #d9b978;
+    }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(8, 25, 17, .82), rgba(8, 25, 17, .25)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85") center/cover;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding: 90px 0;
+    }
+
+    .eyebrow {
+      color: #e3c486;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      margin: 18px 0;
+    }
+
+    .hero p {
+      max-width: 610px;
+      font-size: 17px;
+      color: #f0f0e9;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 13px 25px;
+      background: #d9b978;
+      color: #10251c;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 5vw, 43px);
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      color: #66736a;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .intro-image {
+      min-height: 350px;
+      border-radius: 10px;
+      background: url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85") center/cover;
+    }
+
+    .intro-text p {
+      margin: 15px 0;
+      color: #66736a;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(20, 40, 25, .07);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #66736a;
+      font-size: 14px;
+    }
+
+    .experience {
+      background: #e9eee7;
+    }
+
+    .experience-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .experience-item {
+      background: white;
+      padding: 22px;
+      border-left: 3px solid #c6a568;
+      border-radius: 5px;
+    }
+
+    .experience-item h3 {
+      font-size: 21px;
+      margin-bottom: 7px;
+    }
+
+    .experience-item p {
+      color: #66736a;
+      font-size: 14px;
+    }
+
+    .travel-info {
+      background: #10251c;
+      color: white;
+    }
+
+    .travel-info .section-heading p {
+      color: #c5d0c7;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-box {
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 24px;
+      border-radius: 7px;
+    }
+
+    .info-box h3 {
+      color: #e0c17f;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .info-box p {
+      color: #d0d8d1;
+      font-size: 14px;
+    }
+
+    .booking {
+      text-align: center;
+    }
+
+    .booking h2 {
+      font-size: clamp(30px, 5vw, 43px);
+      margin: 12px 0;
+    }
+
+    .booking p {
+      color: #66736a;
+      max-width: 620px;
+      margin: auto;
+    }
+
+    footer {
+      background: #0b1b13;
+      color: #d5ded6;
+      padding: 35px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #e0c17f;
+      margin: 0 8px;
+    }
+
+    @media (max-width: 760px) {
+      .intro-grid,
+      .cards,
+      .experience-list,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 500px;
+      }
+
+      .nav {
+        justify-content: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="/" class="logo">Brothers of the Valley</a>
+
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#destinations">Destinations</a>
+      <a href="/#experiences">Experiences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="eyebrow">Discover the beauty of Kashmir</span>
+      <h1>Doodhpathri – The Valley of Milk</h1>
+      <p>
+        Escape into the peaceful meadows of Doodhpathri.
+        Discover green landscapes, flowing streams, beautiful
+        pine forests and breathtaking Himalayan scenery.
+      </p>
+      <a class="btn" href="https://wa.me/919622818563?text=Hello%20Brothers%20of%20the%20Valley%2C%20I%20am%20interested%20in%20a%20Doodhpathri%20tour." target="_blank" rel="noopener">
+        Plan Your Doodhpathri Trip
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container intro-grid">
+      <div class="intro-text">
+        <span class="eyebrow">A peaceful Kashmir escape</span>
+        <h2>Welcome to Doodhpathri</h2>
+
+        <p>
+          Doodhpathri is a beautiful hill destination in
+          Budgam district of Jammu and Kashmir. Known for its
+          vast green meadows, fresh mountain air and crystal-clear
+          streams, it is a wonderful place to enjoy nature.
+        </p>
+
+        <p>
+          Spend time surrounded by rolling hills, pine-covered
+          slopes and peaceful landscapes. Doodhpathri is ideal
+          for visitors looking for a relaxing day away from busy
+          city life.
+        </p>
+
+        <p>
+          Experience the natural beauty of Kashmir with
+          Brothers of the Valley.
+        </p>
+      </div>
+
+      <div class="intro-image"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Explore the destination</span>
+        <h2>Places to Discover</h2>
+        <p>Enjoy the natural scenery and peaceful surroundings of Doodhpathri.</p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Green mountain meadows">
+          <div class="card-content">
+            <h3>Doodhpathri Meadows</h3>
+            <p>
+              Walk through beautiful open grasslands surrounded
+              by mountains and fresh mountain air.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=900&q=85" alt="Flowing mountain stream">
+          <div class="card-content">
+            <h3>Shaliganga Stream</h3>
+            <p>
+              Enjoy the peaceful atmosphere around the flowing
+              mountain water and scenic surroundings.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85" alt="Pine forest in the mountains">
+          <div class="card-content">
+            <h3>Pine Forests</h3>
+            <p>
+              Explore the beautiful forest landscapes and
+              mountain scenery around the valley.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="experience" id="experiences">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Make memories</span>
+        <h2>Experiences in Doodhpathri</h2>
+        <p>Enjoy a refreshing escape surrounded by Kashmir's natural beauty.</p>
+      </div>
+
+      <div class="experience-list">
+
+        <div class="experience-item">
+          <h3>Meadow Walks</h3>
+          <p>Enjoy peaceful walks across the beautiful green landscapes.</p>
+        </div>
+
+        <div class="experience-item">
+          <h3>Photography</h3>
+          <p>Capture mountain views, streams, forests and scenic meadows.</p>
+        </div>
+
+        <div class="experience-item">
+          <h3>Nature Exploration</h3>
+          <p>Discover the peaceful environment and natural beauty of the valley.</p>
+        </div>
+
+        <div class="experience-item">
+          <h3>Local Experiences</h3>
+          <p>Discover local culture, hospitality and traditional Kashmiri surroundings.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="travel-info">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Plan your visit</span>
+        <h2>Travel Information</h2>
+        <p>Useful information to help you plan your Doodhpathri journey.</p>
+      </div>
+
+      <div class="info-grid">
+
+        <div class="info-box">
+          <h3>Location</h3>
+          <p>
+            Doodhpathri is located in Budgam district,
+            Jammu and Kashmir, approximately 42 km from Srinagar.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>Best Time to Visit</h3>
+          <p>
+            Spring, summer and autumn offer different scenic
+            experiences. Weather and road conditions can affect access.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>Travel Advice</h3>
+          <p>
+            Check local weather, road conditions and sightseeing
+            access before travelling. Carry suitable clothing and footwear.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="contact">
+    <div class="container">
+      <span class="eyebrow">Your Kashmir journey starts here</span>
+      <h2>Explore Doodhpathri With Us</h2>
+      <p>
+        Let Brothers of the Valley help you plan a memorable
+        visit to Doodhpathri. Contact us for tour information,
+        travel arrangements and customised Kashmir experiences.
+      </p>
+
+      <a class="btn" href="https://wa.me/919622818563?text=Hello%20Brothers%20of%20the%20Valley%2C%20I%20want%20to%20plan%20a%20Doodhpathri%20trip." target="_blank" rel="noopener">
+        Contact Us on WhatsApp
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Brothers of the Valley. All rights reserved.</p>
+    <p style="margin-top: 12px;">
+      <a href="/">Home</a>
+      <a href="/srinagar-kashmir/">Srinagar</a>
+      <a href="/gulmarg-kashmir/">Gulmarg</a>
+      <a href="/pahalgam-kashmir/">Pahalgam</a>
+      <a href="/sonamarg-kashmir/">Sonamarg</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
