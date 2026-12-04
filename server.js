@@ -28,7 +28,7 @@ app.get("/app.js", (req, res) => {
 
 });
 app.get("/sitemap.xml", (req, res) => {
-
+console.log("SITEMAP ROUTE HIT");
   res.sendFile(path.join(__dirname, "sitemap.xml"));
 
 });
