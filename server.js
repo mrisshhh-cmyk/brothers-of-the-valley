@@ -28,18 +28,11 @@ app.get("/app.js", (req, res) => {
 
 });
 app.get("/sitemap.xml", (req, res) => {
-  console.log("SITEMAP ROUTE HIT");
+  console.log("NEW SITEMAP ROUTE RUNNING");
 
-  const sitemapPath = path.join(__dirname, "sitemap.xml");
-
-  res.set("Content-Type", "application/xml; charset=utf-8");
-  res.set("Cache-Control", "no-store");
-
-  res.sendFile(sitemapPath, (err) => {
-    if (err) {
-      console.error("SITEMAP ERROR:", err);
-    }
-  });
+  res.status(200);
+  res.set("Content-Type", "text/plain; charset=utf-8");
+  res.send("BROTHERS OF THE VALLEY SITEMAP TEST");
 });
 const hasKeys =
 
