@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="description" content="Explore Pahalgam, Kashmir with Brothers of the Valley. Discover Betaab Valley, Aru Valley, Lidder River, pine forests and unforgettable mountain experiences.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="Brothers of the Valley">
+
+<meta property="og:title" content="Explore Pahalgam | Brothers of the Valley">
+<meta property="og:description" content="Discover Pahalgam's beautiful valleys, rivers and mountain landscapes with Brothers of the Valley.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brothers-of-the-valley-1.onrender.com/pahalgam-kashmir/">
+
+<title>Pahalgam Kashmir Tour | Brothers of the Valley</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: #26352e;
+  background: #f8f7f2;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.topbar {
+  min-height: 75px;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.brand span {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.brand-mark {
+  background: #294d3b;
+  color: white;
+  padding: 8px 12px;
+  margin-right: 9px;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.brand i {
+  display: block;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  font-size: 13px;
+}
+
+.hero {
+  min-height: 650px;
+  background:
+    linear-gradient(90deg, rgba(10,25,20,.65), rgba(10,25,20,.08)),
+    url('https://images.unsplash.com/photo-1566837497312-7be4e8e4e7f0?auto=format&fit=crop&w=2000&q=90') center/cover;
+  display: flex;
+  align-items: center;
+  padding: 8%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #b5c7a8;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  margin-bottom: 22px;
+}
+
+h1 em, h2 em {
+  font-weight: 500;
+}
+
+.hero p:not(.eyebrow) {
+  max-width: 480px;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  background: #d6b77b;
+  color: #17251e;
+  padding: 14px 24px;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 2px;
+}
+
+.section {
+  padding: 85px 8%;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+h2 {
+  font-size: clamp(34px, 5vw, 55px);
+  margin-bottom: 20px;
+}
+
+.intro p {
+  color: #68736c;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading .eyebrow {
+  color: #8b9b7f;
+}
+
+.section-heading h2 {
+  color: #294d3b;
+}
+
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.place-card {
+  background: white;
+  overflow: hidden;
+}
+
+.place-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.place-card div {
+  padding: 24px;
+}
+
+.place-card h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.place-card p {
+  font-size: 14px;
+  color: #68736c;
+}
+
+.experiences {
+  background: #eaece5;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.experience {
+  background: white;
+  padding: 28px;
+}
+
+.experience h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.experience p {
+  color: #68736c;
+  font-size: 14px;
+}
+
+.travel-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.travel-info img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+.travel-info p {
+  color: #68736c;
+  margin-bottom: 15px;
+}
+
+.booking {
+  background: #203c30;
+  color: white;
+  text-align: center;
+  padding: 85px 8%;
+}
+
+.booking h2 {
+  margin-bottom: 20px;
+}
+
+.booking p {
+  margin: 0 auto 25px;
+  max-width: 550px;
+  color: #d0d9d0;
+}
+
+.booking .eyebrow {
+  color: #d6b77b;
+}
+
+footer {
+  background: #15271f;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  font-size: 13px;
+}
+
+footer p {
+  margin: 8px 0;
+}
+
+footer a {
+  color: #d6b77b;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #294d3b;
+  font-weight: 600;
+}
+
+@media(max-width: 750px) {
+  .topbar {
+    padding: 15px 5%;
+  }
+
+  nav {
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 550px;
+  }
+
+  .intro,
+  .travel-info {
+    grid-template-columns: 1fr;
+  }
+
+  .places-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 65px 6%;
+  }
+}
+
+@media(max-width: 420px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">B</span>
+    <span>BROTHERS <i>OF THE VALLEY</i></span>
+  </a>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="#places">Places</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#booking">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">THE QUIET VALLEY · KASHMIR</p>
+    <h1>Discover<br><em>Pahalgam.</em></h1>
+    <p>Follow the river, wander through pine forests and discover the peaceful mountain beauty of Pahalgam.</p>
+    <a class="button" href="#booking">Plan your Pahalgam trip ↗</a>
+  </div>
+</section>
+
+<section class="section intro">
+  <div>
+    <p class="eyebrow">THE VALLEY OF SHEPHERDS</p>
+    <h2>Where nature<br><em>feels like home.</em></h2>
+  </div>
+
+  <p>
+    Pahalgam is a beautiful mountain destination in Kashmir, known for
+    its green valleys, flowing Lidder River, pine forests and breathtaking
+    landscapes. Whether you want a peaceful escape or an adventure in
+    the mountains, Pahalgam has something special to offer.
+    Let Brothers of the Valley help you discover it.
+  </p>
+</section>
+
+<section class="section" id="places">
+  <div class="section-heading">
+    <p class="eyebrow">EXPLORE THE LANDSCAPE</p>
+    <h2>Places to discover.</h2>
+  </div>
+
+  <div class="places-grid">
+
+    <article class="place-card">
+      <img src="https://images.unsplash.com/photo-1566837497312-7be4e8e4e7f0?auto=format&fit=crop&w=1000&q=85" alt="Beautiful green valley">
+      <div>
+        <h3>Betaab Valley</h3>
+        <p>Discover scenic mountain surroundings, lush greenery and beautiful valley views.</p>
+      </div>
+    </article>
+
+    <article class="place-card">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85" alt="Peaceful mountain lake">
+      <div>
+        <h3>Aru Valley</h3>
+        <p>Enjoy a peaceful mountain setting surrounded by meadows and spectacular scenery.</p>
+      </div>
+    </article>
+
+    <article class="place-card">
+      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="Mountain river landscape">
+      <div>
+        <h3>Lidder River</h3>
+        <p>Spend time beside the flowing river and enjoy the natural beauty of Pahalgam.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section experiences" id="experiences">
+  <div class="section-heading">
+    <p class="eyebrow">MAKE IT YOUR OWN</p>
+    <h2>Experiences worth keeping.</h2>
+  </div>
+
+  <div class="experience-grid">
+
+    <article class="experience">
+      <h3>River Adventures</h3>
+      <p>Enjoy the beauty of the Lidder River and explore available activities with authorised local operators.</p>
+    </article>
+
+    <article class="experience">
+      <h3>Valley Excursions</h3>
+      <p>Discover Betaab Valley, Aru Valley and other beautiful landscapes around Pahalgam.</p>
+    </article>
+
+    <article class="experience">
+      <h3>Pine Forest Walks</h3>
+      <p>Take in the fresh mountain air and enjoy peaceful walks through scenic surroundings.</p>
+    </article>
+
+    <article class="experience">
+      <h3>Kashmiri Hospitality</h3>
+      <p>Experience local food, warm hospitality and the culture of the valley.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="section travel-info">
+  <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85" alt="Himalayan mountain scenery">
+
+  <div>
+    <p class="eyebrow">BEFORE YOU TRAVEL</p>
+    <h2>Plan your<br><em>valley escape.</em></h2>
+
+    <p><strong>Location:</strong> Anantnag district, Jammu and Kashmir, India.</p>
+
+    <p><strong>From Srinagar:</strong> Pahalgam is approximately 90 km from Srinagar by road. Travel time depends on traffic and road conditions.</p>
+
+    <p><strong>Best time:</strong> Spring and summer for green landscapes; autumn for beautiful colours; winter for a quieter snowy atmosphere.</p>
+
+    <p><strong>Travel tip:</strong> Check weather, road conditions and local sightseeing access before travelling.</p>
+
+    <a class="back-link" href="/">← Back to Brothers of the Valley</a>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <p class="eyebrow">YOUR PAHALGAM STORY STARTS HERE</p>
+  <h2>Let's plan something<br><em>beautiful.</em></h2>
+
+  <p>Contact Brothers of the Valley to plan your Pahalgam visit, arrange local experiences or discuss a Kashmir holiday.</p>
+
+  <a class="button" href="https://wa.me/919622818563?text=Hello%20Brothers%20of%20the%20Valley%2C%20I%20am%20interested%20in%20planning%20a%20Pahalgam%20trip." target="_blank" rel="noopener">WhatsApp us ↗</a>
+
+  <p style="margin-top:25px;">Call: +91 96228 18563<br>Call: +91 99064 51653</p>
+
+  <a href="tel:+919622818563">Call now</a>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>BROTHERS OF THE VALLEY</strong></p>
+  <p>Made with love in Kashmir.</p>
+  <p><a href="/">Home</a> · <a href="/srinagar-kashmir/">Explore Srinagar</a> · <a href="/gulmarg-kashmir/">Explore Gulmarg</a></p>
+  <p>© 2026 Brothers of the Valley</p>
+</footer>
+
+</body>
+</html>
