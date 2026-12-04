@@ -147,6 +147,39 @@ app.get("/srinagar-kashmir", (req, res) => {
 app.get("/srinagar-kashmir/", (req, res) => {
   res.sendFile(path.join(__dirname, "srinagar-kashmir", "index.html"));
 });
+
+app.get("/gulmarg-kashmir", (req, res) => {
+  res.sendFile(path.join(__dirname, "gulmarg-kashmir", "index.html"));
+});
+
+app.get("/gulmarg-kashmir/", (req, res) => {
+  res.sendFile(path.join(__dirname, "gulmarg-kashmir", "index.html"));
+});
+
+app.get("/pahalgam-kashmir", (req, res) => {
+  res.sendFile(path.join(__dirname, "pahalgam-kashmir", "index.html"));
+});
+
+app.get("/pahalgam-kashmir/", (req, res) => {
+  res.sendFile(path.join(__dirname, "pahalgam-kashmir", "index.html"));
+});
+
+app.get("/sonamarg-kashmir", (req, res) => {
+  res.sendFile(path.join(__dirname, "sonamarg-kashmir", "index.html"));
+});
+
+app.get("/sonamarg-kashmir/", (req, res) => {
+  res.sendFile(path.join(__dirname, "sonamarg-kashmir", "index.html"));
+});
+
+app.get("/doodhpathri-kashmir", (req, res) => {
+  res.sendFile(path.join(__dirname, "doodhpathri-kashmir", "index.html"));
+});
+
+app.get("/doodhpathri-kashmir/", (req, res) => {
+  res.sendFile(path.join(__dirname, "doodhpathri-kashmir", "index.html"));
+});
+
 app.listen(process.env.PORT || 3000, () => {
 
   console.log("Brothers of the Valley is running.");
