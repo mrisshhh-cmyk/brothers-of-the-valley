@@ -28,9 +28,9 @@ app.get("/app.js", (req, res) => {
 
 });
 app.get("/sitemap.xml", (req, res) => {
-console.log("SITEMAP ROUTE HIT");
+  console.log("SITEMAP ROUTE HIT");
+  res.type("application/xml");
   res.sendFile(path.join(__dirname, "sitemap.xml"));
-
 });
 const hasKeys =
 
