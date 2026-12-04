@@ -1,24 +1,7 @@
 app.get("/sitemap.xml", (req, res) => {
-  const urls = [
-    "/",
-    "/srinagar-kashmir/",
-    "/gulmarg-kashmir/",
-    "/pahalgam-kashmir/",
-    "/sonamarg-kashmir/",
-    "/doodhpathri-kashmir/"
-  ];
-
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(url => `
-  <url>
-    <loc>https://brothers-of-the-valley-1.onrender.com${url}</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>`).join("")}
-</urlset>`;
+  console.log("NEW SITEMAP ROUTE RUNNING");
 
   res.status(200);
-  res.set("Content-Type", "application/xml; charset=utf-8");
-  res.set("Cache-Control", "no-store");
-  res.send(sitemap);
+  res.set("Content-Type", "text/plain; charset=utf-8");
+  res.send("BROTHERS OF THE VALLEY SITEMAP TEST");
 });
