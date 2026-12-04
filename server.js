@@ -29,8 +29,17 @@ app.get("/app.js", (req, res) => {
 });
 app.get("/sitemap.xml", (req, res) => {
   console.log("SITEMAP ROUTE HIT");
-  res.type("application/xml");
-  res.sendFile(path.join(__dirname, "sitemap.xml"));
+
+  const sitemapPath = path.join(__dirname, "sitemap.xml");
+
+  res.set("Content-Type", "application/xml; charset=utf-8");
+  res.set("Cache-Control", "no-store");
+
+  res.sendFile(sitemapPath, (err) => {
+    if (err) {
+      console.error("SITEMAP ERROR:", err);
+    }
+  });
 });
 const hasKeys =
 
