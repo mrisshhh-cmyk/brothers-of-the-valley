@@ -28,48 +28,18 @@ app.get("/app.js", (req, res) => {
 
 });
 
+
 app.get("/sitemap.xml", (req, res) => {
+  const sitemapPath = path.join(__dirname, "sitemap.xml");
 
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://brothers-of-the-valley-1.onrender.com/</loc>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://brothers-of-the-valley-1.onrender.com/srinagar-kashmir</loc>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://brothers-of-the-valley-1.onrender.com/gulmarg-kashmir</loc>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://brothers-of-the-valley-1.onrender.com/pahalgam-kashmir</loc>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://brothers-of-the-valley-1.onrender.com/sonamarg-kashmir</loc>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://brothers-of-the-valley-1.onrender.com/doodhpathri-kashmir</loc>
-    <priority>0.9</priority>
-  </url>
-
-</urlset>`;
-
-  res.status(200);
   res.set("Content-Type", "application/xml; charset=utf-8");
   res.set("Cache-Control", "no-store");
-  res.send(sitemap);
 
+  res.sendFile(sitemapPath, (err) => {
+    if (err) {
+      console.error("SITEMAP ERROR:", err);
+    }
+  });
 });
 
 const hasKeys =
