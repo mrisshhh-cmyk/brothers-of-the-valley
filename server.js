@@ -10,6 +10,9 @@ const app = express();
 
 app.use(express.json());
 
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
 app.get("/bollywood-kashmir-tour/", (req, res) => {
   res.sendFile(path.join(__dirname, "bollywood-kashmir-tour.html"));
