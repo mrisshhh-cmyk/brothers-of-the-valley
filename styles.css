@@ -112,3 +112,94 @@
     height: 230px;
   }
 }
+
+/* KASHMIR FOR EVERY BUDGET */
+
+.budget-section {
+  padding: 85px 6%;
+  background: #f7f8f5;
+}
+
+.budget-heading {
+  max-width: 720px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.budget-heading h2 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 12px 0;
+}
+
+.budget-heading h2 em {
+  font-family: 'Playfair Display', serif;
+}
+
+.budget-heading > p:last-child {
+  color: #68716b;
+  line-height: 1.7;
+}
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.budget-card {
+  background: #fff;
+  padding: 32px 26px;
+  border-radius: 12px;
+  box-shadow: 0 5px 22px rgba(0,0,0,.06);
+}
+
+.budget-number {
+  color: #8b9b85;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.budget-card h3 {
+  font-size: 23px;
+  margin: 0 0 14px;
+}
+
+.budget-card p {
+  color: #68716b;
+  line-height: 1.7;
+  font-size: 14px;
+  min-height: 95px;
+}
+
+.budget-card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #176b48;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.budget-card a:hover {
+  text-decoration: underline;
+}
+
+.budget-message {
+  text-align: center;
+  margin: 38px auto 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+}
+
+@media (max-width: 800px) {
+  .budget-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-card p {
+    min-height: auto;
+  }
+
+  .budget-section {
+    padding: 60px 5%;
+  }
+}
