@@ -193,6 +193,17 @@ app.get("/doodhpathri-kashmir/", (req, res) => {
   res.sendFile(path.join(__dirname, "doodhpathri-kashmir", "index.html"));
 });
 
+app.get("/robots.txt", (req, res) => {
+  res.type("text/plain");
+  res.set("Cache-Control", "no-store");
+
+  res.send(
+    "User-agent: *\n" +
+    "Allow: /\n\n" +
+    "Sitemap: https://brothersofthevalley.in/sitemap.xml\n"
+  );
+});
+
 app.listen(process.env.PORT || 3000, () => {
 
   console.log("Brothers of the Valley is running.");
