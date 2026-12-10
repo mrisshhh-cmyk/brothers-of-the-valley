@@ -248,3 +248,85 @@
   background-size: cover !important;
   background-repeat: no-repeat !important;
 }
+
+/* HIDDEN PLACES IN KASHMIR */
+
+.hidden-places-section {
+  padding: 90px 8%;
+  background: #eef1eb;
+}
+
+.hidden-places-heading {
+  max-width: 720px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.hidden-places-heading h2 {
+  font-size: clamp(35px, 5vw, 55px);
+  margin: 12px 0;
+}
+
+.hidden-places-heading h2 em {
+  color: #9b8059;
+}
+
+.hidden-places-heading > p:last-child {
+  color: #68736c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.hidden-places-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.hidden-place-card {
+  background: #fff;
+  padding: 32px;
+  border-bottom: 3px solid #9b8059;
+}
+
+.hidden-place-card span {
+  color: #9b8059;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hidden-place-card h3 {
+  color: #294d3b;
+  font: 500 27px "Playfair Display";
+  margin: 20px 0 12px;
+}
+
+.hidden-place-card p {
+  color: #68736c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.hidden-places-button {
+  text-align: center;
+  margin-top: 38px;
+}
+
+.hidden-places-button a {
+  display: inline-block;
+  background: #263b31;
+  color: white;
+  padding: 16px 25px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .hidden-places-section {
+    padding: 65px 6%;
+  }
+
+  .hidden-places-grid {
+    grid-template-columns: 1fr;
+  }
+}
