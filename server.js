@@ -18,6 +18,14 @@ app.get("/bollywood-kashmir-tour/", (req, res) => {
   res.sendFile(path.join(__dirname, "bollywood-kashmir-tour.html"));
 });
 
+app.get("/hidden-places-in-kashmir/", (req, res) => {
+  res.sendFile(path.join(__dirname, "hidden-places-in-kashmir", "index.html"));
+});
+
+app.get("/hidden-places-in-kashmir", (req, res) => {
+  res.sendFile(path.join(__dirname, "hidden-places-in-kashmir", "index.html"));
+});
+
 
 app.get("/styles.css", (req, res) => {
 
