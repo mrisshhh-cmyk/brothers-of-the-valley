@@ -341,5 +341,14 @@ footer a{color:#d6b77b}
     <a href="/doodhpathri-kashmir/">Doodhpathri</a>
   </p>
 </footer>
+ <script>
+document.querySelectorAll('img[onerror]').forEach(function(img) {
+  img.removeAttribute('onerror');
+
+  img.addEventListener('error', function() {
+    this.style.display = 'none';
+  });
+});
+</script> 
 </body>
 </html>
