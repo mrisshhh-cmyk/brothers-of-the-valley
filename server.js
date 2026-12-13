@@ -5,6 +5,7 @@ const express = require("express");
 const Razorpay = require("razorpay");
 
 const path = require("path");
+const crypto = require("crypto");
 
 const app = express();
 
@@ -85,81 +86,85 @@ app.get("/api/config", (_req, res) => {
 
 });
 
-app.post("/api/create-order", async (req, res) => {
-
-  try {
-
-    if (!razorpay) {
-
-      return res.status(503).json({
-
-        error: "Online payments are not configured yet. Please contact us to arrange your booking."
-
-      });
-
-    }
-
-    const { amount, packageName, customerName } = req.body || {};
-
-    const value = Number(amount);
-
-    if (!Number.isInteger(value) || value < 100 || value > 5000000) {
-
-      return res.status(400).json({ error: "Invalid booking amount." });
-
-    }
-
-    if (!String(packageName || "").trim() || !String(customerName || "").trim()) {
-
-      return res.status(400).json({
-
-        error: "Please provide your name and select a tour."
-
-      });
-
-    }
-
-    const order = await razorpay.orders.create({
-
-      amount: value,
-
-      currency: "INR",
-
-      receipt: "botv_" + Date.now(),
-
-      notes: {
-
-        packageName: String(packageName).slice(0, 100),
-
-        customerName: String(customerName).slice(0, 100)
-
-      }
-
-    });
-
-    res.json({
-
-      orderId: order.id,
-
-      amount: order.amount,
-
-      currency: order.currency
-
-    });
-
-  } catch (e) {
-
-    console.error(e);
-
-    res.status(500).json({
-
-      error: "Could not create payment order. Please try again."
-
-    });
-
-  }
-
+// Approved package prices are controlled by the server, never by the browser.
+const PACKAGE_PRICES = Object.freeze({
+  "Kashmir essentials": 18999,
+  "The valley collection": 29999,
+  "Kashmir, unhurried": 39999
 });
+
+app.post("/api/create-order", async (req, res) => {
+  try {
+    if (!razorpay) return res.status(503).json({ error: "Online payments are not configured. Please contact us to arrange your booking." });
+
+    const { packageName, customerName, travellers } = req.body || {};
+    const pricePerPerson = PACKAGE_PRICES[packageName];
+    const count = Number(travellers);
+    const name = String(customerName || "").trim();
+
+    if (!pricePerPerson) return res.status(400).json({ error: "Please select a valid tour package." });
+    if (!Number.isInteger(count) || count < 1 || count > 20) return res.status(400).json({ error: "Traveller count must be between 1 and 20." });
+    if (!name || name.length > 100) return res.status(400).json({ error: "Please provide a valid customer name." });
+
+    const amount = pricePerPerson * count * 100;
+    const order = await razorpay.orders.create({
+      amount,
+      currency: "INR",
+      receipt: "botv_" + Date.now(),
+      notes: { packageName, customerName: name, travellers: String(count) }
+    });
+
+    return res.json({ orderId: order.id, amount: order.amount, currency: order.currency });
+  } catch (error) {
+    console.error("Razorpay order creation failed:", error);
+    return res.status(500).json({ error: "Could not create payment order. Please try again." });
+  }
+});
+
+app.post("/api/verify-payment", async (req, res) => {
+  try {
+    if (!razorpay) return res.status(503).json({ verified: false, error: "Online payments are not configured." });
+
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
+    if (
+      typeof razorpay_order_id !== "string" || !razorpay_order_id ||
+      typeof razorpay_payment_id !== "string" || !razorpay_payment_id ||
+      typeof razorpay_signature !== "string" || !/^[a-f0-9]{64}$/i.test(razorpay_signature)
+    ) return res.status(400).json({ verified: false, error: "Missing or invalid payment details." });
+
+    const expectedSignature = crypto.createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+      .update(razorpay_order_id + "|" + razorpay_payment_id).digest("hex");
+    const expected = Buffer.from(expectedSignature, "hex");
+    const received = Buffer.from(razorpay_signature, "hex");
+
+    if (expected.length !== received.length || !crypto.timingSafeEqual(expected, received)) {
+      return res.status(400).json({ verified: false, error: "Payment signature could not be verified." });
+    }
+
+    const [payment, order] = await Promise.all([
+      razorpay.payments.fetch(razorpay_payment_id),
+      razorpay.orders.fetch(razorpay_order_id)
+    ]);
+
+    if (
+      payment.order_id !== order.id ||
+      payment.amount !== order.amount ||
+      payment.currency !== "INR" ||
+      order.currency !== "INR" ||
+      !["authorized", "captured"].includes(payment.status)
+    ) return res.status(400).json({ verified: false, error: "Payment details do not match the order. Please contact us." });
+
+    return res.json({
+      verified: true,
+      paymentStatus: payment.status,
+      message: "Payment verified. Your itinerary still requires confirmation from our team."
+    });
+  } catch (error) {
+    console.error("Razorpay payment verification failed:", error);
+    return res.status(500).json({ verified: false, error: "We could not verify the payment yet. Please contact us before retrying." });
+  }
+});
+
 // Srinagar destination page
 app.get("/srinagar-kashmir", (req, res) => {
   res.sendFile(path.join(__dirname, "srinagar-kashmir", "index.html"));
