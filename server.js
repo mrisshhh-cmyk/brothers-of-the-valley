@@ -151,8 +151,8 @@ app.post("/api/verify-payment", async (req, res) => {
       payment.amount !== order.amount ||
       payment.currency !== "INR" ||
       order.currency !== "INR" ||
-      !["authorized", "captured"].includes(payment.status)
-    ) return res.status(400).json({ verified: false, error: "Payment details do not match the order. Please contact us." });
+      payment.status !== "captured"
+    ) return res.status(400).json({ verified: false, error: "Payment is not captured or its details do not match the order. Please contact us." });
 
     return res.json({
       verified: true,
