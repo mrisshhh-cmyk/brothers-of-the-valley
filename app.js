@@ -158,17 +158,14 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  const amount =
-    amountPerPerson * Number(data.travellers) * 100;
-
   try {
     const orderRes = await fetch("/api/create-order", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        amount,
         packageName: data.package,
-        customerName: data.name
+        customerName: data.name,
+        travellers: Number(data.travellers)
       })
     });
 
@@ -194,11 +191,25 @@ form.addEventListener("submit", async (e) => {
         travellers: data.travellers
       },
       theme: { color: "#263b31" },
-      handler: function () {
-        message.insertAdjacentText(
-          "beforeend",
-          " Payment submitted. The booking still requires itinerary confirmation."
-        );
+      handler: async function (response) {
+        try {
+          const verifyRes = await fetch("/api/verify-payment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(response)
+          });
+          const verification = await verifyRes.json();
+          if (!verifyRes.ok || !verification.verified) {
+            throw new Error(verification.error || "Payment verification failed.");
+          }
+          message.insertAdjacentText("beforeend", " " + verification.message);
+        } catch (verifyError) {
+          console.error("Payment verification error:", verifyError);
+          message.insertAdjacentText(
+            "beforeend",
+            " We received a payment response but could not verify it. Please contact us before making another payment."
+          );
+        }
       }
     });
 
