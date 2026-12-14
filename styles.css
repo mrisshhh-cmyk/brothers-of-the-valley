@@ -461,3 +461,7 @@ body.homepage .hero {
 .hero-photo-credit{font-size:10px;line-height:1.5;color:#e8e9e4;margin-top:14px;}
 .hero-photo-credit a{color:#fff;text-decoration:underline;text-underline-offset:2px;}
 .journey-card{position:relative;}
+
+
+/* Tighten the Honda Amaze illustration crop to exclude the partial duplicate at the edge. */
+.car-rental-card img[src*="honda-amaze"]{width:110%;max-width:none;object-position:left center;}
