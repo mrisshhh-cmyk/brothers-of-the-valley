@@ -1,0 +1,57 @@
+/* Brothers of the Valley — subtle motion and floating contact shortcuts */
+.botv-float-contact {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.botv-float-contact a {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(20, 35, 27, .24);
+  transition: transform .22s ease, box-shadow .22s ease;
+  animation: botv-button-arrive .7s ease both, botv-button-float 4s ease-in-out infinite;
+}
+.botv-float-contact a:hover,
+.botv-float-contact a:focus-visible {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 9px 24px rgba(20, 35, 27, .3);
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.botv-float-contact .botv-whatsapp { background: #188b55; }
+.botv-float-contact .botv-call { background: #263b31; animation-delay: .12s, .5s; }
+.botv-float-contact svg { width: 24px; height: 24px; display: block; }
+main img {
+  animation: botv-image-breathe 17s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+@keyframes botv-image-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.025); }
+}
+@keyframes botv-button-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@keyframes botv-button-arrive {
+  from { opacity: 0; scale: .82; }
+  to { opacity: 1; scale: 1; }
+}
+@media (max-width: 600px) {
+  .botv-float-contact { right: max(12px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); gap: 10px; }
+  .botv-float-contact a { width: 49px; height: 49px; }
+  main img { animation-duration: 22s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .botv-float-contact a, main img { animation: none !important; }
+  .botv-float-contact a { transition: none; }
+}
