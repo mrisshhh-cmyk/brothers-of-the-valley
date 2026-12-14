@@ -33,6 +33,12 @@ app.get("/styles.css", (req, res) => {
 
 });
 
+
+app.get("/motion.css", (req, res) => {
+  res.type("text/css");
+  res.sendFile(path.join(__dirname, "motion.css"));
+});
+
 app.get("/app.js", (req, res) => {
 
   res.sendFile(path.join(__dirname, "app.js"));
