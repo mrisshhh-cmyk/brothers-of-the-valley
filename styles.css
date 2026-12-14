@@ -446,3 +446,10 @@
 @media (prefers-reduced-motion: reduce) {
   .hero::after { animation: none !important; }
 }
+
+/* FINAL HERO OVERRIDE: set the actual hero background, not only its overlay layer */
+.hero {
+  background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Traditional%20shikara%20on%20Dal%20lake%20in%20Srinagar%2C%20Jammu%20and%20Kashmir%2C%20India.jpg?width=1600") !important;
+  background-position: center 52% !important;
+  background-size: cover !important;
+}
