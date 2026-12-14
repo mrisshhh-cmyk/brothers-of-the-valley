@@ -410,7 +410,7 @@ body.homepage .destination:hover img {
 
 /* FREE KASHMIR VALLEY HERO + GENTLE MOTION */
 body.homepage .hero::before {
-  background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Traditional%20shikara%20on%20Dal%20lake%20in%20Srinagar%2C%20Jammu%20and%20Kashmir%2C%20India.jpg?width=1600") !important;
+  background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Kashmir_Valley_JK.jpg?width=2000") !important;
   background-position: center 52%;
   background-size: cover;
 }
