@@ -346,7 +346,7 @@
   inset: -3%;
   background: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2200&q=90") center 48% / cover no-repeat;
   transform: scale(1.04);
-  animation: valley-hero-drift 28s ease-in-out infinite alternate;
+  animation: valley-hero-drift 14s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -366,12 +366,12 @@
   inset: 0;
   background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,.07) 48%, transparent 68%);
   background-size: 220% 100%;
-  animation: valley-light-drift 20s ease-in-out infinite;
+  animation: valley-light-drift 12s ease-in-out infinite;
   pointer-events: none;
 }
 
 .destination img {
-  animation: valley-photo-breathe 22s ease-in-out infinite alternate;
+  animation: valley-photo-breathe 12s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -382,7 +382,7 @@
 
 @keyframes valley-hero-drift {
   from { transform: scale(1.04) translate3d(0, 0, 0); }
-  to   { transform: scale(1.12) translate3d(-1.2%, -0.6%, 0); }
+  to   { transform: scale(1.16) translate3d(-2.4%, -1.2%, 0); }
 }
 
 @keyframes valley-light-drift {
@@ -391,8 +391,8 @@
 }
 
 @keyframes valley-photo-breathe {
-  from { transform: scale(1.015); }
-  to   { transform: scale(1.075); }
+  from { transform: scale(1.01); }
+  to   { transform: scale(1.11); }
 }
 
 @media (prefers-reduced-motion: reduce) {
