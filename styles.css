@@ -453,3 +453,9 @@
   background-position: center 52% !important;
   background-size: cover !important;
 }
+
+
+/* Small, readable image credits for homepage photography */
+.photo-credit-overlay{position:absolute;z-index:2;top:9px;right:9px;max-width:calc(100% - 18px);padding:5px 8px;background:rgba(18,35,27,.78);color:#fff;font:500 9px/1.4 "DM Sans",sans-serif;letter-spacing:.1px;border-radius:2px;}
+.photo-credit-overlay a{text-decoration:underline;text-underline-offset:2px;}
+.journey-card{position:relative;}
