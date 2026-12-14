@@ -242,7 +242,7 @@
 }
 
 /* HOMEPAGE HERO BACKGROUND IMAGE FIX */
-.hero {
+body.homepage .hero {
   background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Kashmir_Valley_JK.jpg?width=2000") !important;
   background-position: center 48% !important;
   background-size: cover !important;
@@ -334,12 +334,12 @@
 
 /* LIVING LANDSCAPE MOTION — HOMEPAGE */
 /* Slow camera-like movement keeps the real photographs feeling immersive. */
-.hero {
+body.homepage .hero {
   overflow: hidden;
   isolation: isolate;
 }
 
-.hero::before {
+body.homepage .hero::before {
   content: "";
   position: absolute;
   z-index: 0;
@@ -350,17 +350,17 @@
   will-change: transform;
 }
 
-.hero-shade {
+body.homepage .hero-shade {
   z-index: 1;
 }
 
-.hero-content,
-.hero-note,
-.hero-count {
+body.homepage .hero-content,
+body.homepage .hero-note,
+body.homepage .hero-count {
   z-index: 2;
 }
 
-.hero-shade::after {
+body.homepage .hero-shade::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -370,12 +370,12 @@
   pointer-events: none;
 }
 
-.destination img {
+body.homepage .destination img {
   animation: valley-photo-breathe 12s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-.destination:hover img {
+body.homepage .destination:hover img {
   animation-play-state: paused;
   transform: scale(1.09);
 }
@@ -396,27 +396,27 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero::before,
-  .hero-shade::after,
-  .destination img {
+  body.homepage .hero::before,
+  body.homepage .hero-shade::after,
+  body.homepage .destination img {
     animation: none !important;
     will-change: auto;
   }
 
-  .destination:hover img {
+  body.homepage .destination:hover img {
     transform: none;
   }
 }
 
-/* FREE DAL LAKE HERO + GENTLE WATER-RIPPLE ILLUSION */
-.hero::before {
+/* FREE KASHMIR VALLEY HERO + GENTLE MOTION */
+body.homepage .hero::before {
   background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Traditional%20shikara%20on%20Dal%20lake%20in%20Srinagar%2C%20Jammu%20and%20Kashmir%2C%20India.jpg?width=1600") !important;
   background-position: center 52%;
   background-size: cover;
 }
 
 /* Soft moving highlights near the bottom suggest slow lake ripples. */
-.hero::after {
+body.homepage .hero::after {
   content: "";
   position: absolute;
   z-index: 1;
@@ -444,11 +444,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero::after { animation: none !important; }
+  body.homepage .hero::after { animation: none !important; }
 }
 
-/* FINAL HERO OVERRIDE: set the actual hero background, not only its overlay layer */
-.hero {
+/* FINAL HOMEPAGE HERO OVERRIDE */
+body.homepage .hero {
   background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Traditional%20shikara%20on%20Dal%20lake%20in%20Srinagar%2C%20Jammu%20and%20Kashmir%2C%20India.jpg?width=1600") !important;
   background-position: center 52% !important;
   background-size: cover !important;
@@ -458,4 +458,6 @@
 /* Small, readable image credits for homepage photography */
 .photo-credit-overlay{position:absolute;z-index:2;top:9px;right:9px;max-width:calc(100% - 18px);padding:5px 8px;background:rgba(18,35,27,.78);color:#fff;font:500 9px/1.4 "DM Sans",sans-serif;letter-spacing:.1px;border-radius:2px;}
 .photo-credit-overlay a{text-decoration:underline;text-underline-offset:2px;}
+.hero-photo-credit{font-size:10px;line-height:1.5;color:#e8e9e4;margin-top:14px;}
+.hero-photo-credit a{color:#fff;text-decoration:underline;text-underline-offset:2px;}
 .journey-card{position:relative;}
