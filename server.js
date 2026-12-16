@@ -14,6 +14,13 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
+app.get("/tour-plans/", (req, res) => {
+  res.sendFile(path.join(__dirname, "tour-plans.html"));
+});
+app.get("/tour-plans", (req, res) => {
+  res.redirect(301, "/tour-plans/");
+});
+
 app.get("/bollywood-kashmir-tour/", (req, res) => {
   res.sendFile(path.join(__dirname, "bollywood-kashmir-tour.html"));
 });
