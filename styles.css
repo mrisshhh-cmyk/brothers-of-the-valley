@@ -465,3 +465,11 @@ body.homepage .hero {
 
 /* Tighten the Honda Amaze illustration crop to exclude the partial duplicate at the edge. */
 .car-rental-card img[src*="honda-amaze"]{width:110%;max-width:none;object-position:left center;}
+
+
+/* Add destination photography to the homepage hidden-place cards. */
+
+.hidden-place-card { position: relative; overflow: hidden; }
+.hidden-place-card > img { display:block; width:100%; height:220px; object-fit:cover; }
+.hidden-photo-credit { display:block; padding:7px 12px; font-size:10px; color:#dfe7df; background:#263b31; }
+.hidden-photo-credit a { color:#f1d7a8; text-decoration:underline; }
