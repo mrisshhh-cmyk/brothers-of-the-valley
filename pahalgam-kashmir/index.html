@@ -369,7 +369,7 @@ footer a {
   <link rel="stylesheet" href="/motion.css?v=1">
 </head>
 
-<body>
+<body class="botv-water-scene">
 
 <header class="topbar">
   <a class="brand" href="/">
@@ -460,8 +460,7 @@ footer a {
 
   <div class="experience-grid">
 
-    <article class="experience">
-      <h3>River Adventures</h3>
+    <article class="experience botv-water-card"> Adventures</h3>
       <p>Enjoy the beauty of the Lidder River and explore available activities with authorised local operators.</p>
     </article>
 
@@ -537,8 +536,7 @@ footer a {
 
   <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px;">
 
-    <article class="card">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Natural_view_of_Jammu_and_Kashmir_at_Betaab_Valley.jpg?width=1280"
+    <article class="card botv-water-card">"https://commons.wikimedia.org/wiki/Special:FilePath/Natural_view_of_Jammu_and_Kashmir_at_Betaab_Valley.jpg?width=1280"
            alt="Lidder River at Betaab Valley in Pahalgam">
       <p class="photo-credit">Photo: Billjones94 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
       <div class="card-content">
@@ -547,8 +545,7 @@ footer a {
       </div>
     </article>
 
-    <article class="card">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pahalgam,_Kashmir.jpg?width=1280"
+    <article class="card botv-water-card">"https://commons.wikimedia.org/wiki/Special:FilePath/Pahalgam,_Kashmir.jpg?width=1280"
            alt="Green meadows and mountains of Pahalgam">
       <p class="photo-credit">Photo: Zeeeexists · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
       <div class="card-content">
@@ -580,7 +577,7 @@ footer a {
     
     
     
-    <article style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px"><h3>Kolahoi Glacier region</h3><p>A remote high-mountain landscape associated with the upper Lidder valley. Glacier approaches require proper trekking experience, a guide and careful assessment of weather and trail conditions.</p></article>
+    <article class="botv-snow-card" style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px">ion</h3><p>A remote high-mountain landscape associated with the upper Lidder valley. Glacier approaches require proper trekking experience, a guide and careful assessment of weather and trail conditions.</p></article>
   </div>
   <h3 style="margin-top:28px">A note on access</h3>
   <p>Do not promise access to Baisaran, Chandanwari, Sheshnag or remote trekking routes without checking the latest district administration and local operator advisories. The Amarnath pilgrimage route has separate official arrangements and dates.</p>
@@ -622,5 +619,24 @@ footer a {
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.8h2.5l1.2 4-1.8 1.5a15 15 0 0 0 5.8 5.8l1.5-1.8 4 1.2V17c0 1.1-.9 2-2 2A15.2 15.2 0 0 1 5 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { document.body.classList.add('botv-motion-paused'); return; }
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'botv-motion-toggle';
+  button.textContent = 'Pause motion';
+  button.setAttribute('aria-label', 'Pause decorative animations');
+  button.addEventListener('click', function () {
+    var paused = document.body.classList.toggle('botv-motion-paused');
+    button.textContent = paused ? 'Play motion' : 'Pause motion';
+    button.setAttribute('aria-label', paused ? 'Play decorative animations' : 'Pause decorative animations');
+  });
+  document.body.appendChild(button);
+})();
+</script>
+
 </body>
 </html>
