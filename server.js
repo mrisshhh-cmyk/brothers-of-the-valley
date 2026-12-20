@@ -40,6 +40,11 @@ app.get("/styles.css", (req, res) => {
 
 });
 
+app.get("/premium.css", (req, res) => {
+  res.type("text/css");
+  res.sendFile(path.join(__dirname, "premium.css"));
+});
+
 
 app.get("/motion.css", (req, res) => {
   res.type("text/css");
