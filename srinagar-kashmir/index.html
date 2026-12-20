@@ -205,7 +205,7 @@
   <link rel="stylesheet" href="/motion.css?v=1">
 </head>
 
-<body>
+<body class="botv-water-scene">
 
 <header>
   <a href="/" class="brand">BROTHERS OF THE VALLEY</a>
@@ -277,13 +277,11 @@
     </article>
 
   
-        <article class="card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hazratbal_Shrine_in_Srinagar.jpg?width=1280" alt="Hazratbal Shrine on the banks of Dal Lake in Srinagar" loading="lazy" decoding="async">
+        <article class="card botv-water-card">src="https://commons.wikimedia.org/wiki/Special:FilePath/Hazratbal_Shrine_in_Srinagar.jpg?width=1280" alt="Hazratbal Shrine on the banks of Dal Lake in Srinagar" loading="lazy" decoding="async">
           <p class="photo-credit">Photo: Humaira Ali · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Hazratbal_Shrine_in_Srinagar.jpg" target="_blank" rel="noopener">Source</a></p>
           <div class="card-content"><h3>Hazratbal Shrine</h3><p>A prominent white-marble shrine on the banks of Dal Lake. Visitors should dress modestly and follow site guidance.</p></div>
         </article>
-        <article class="card">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pari_Mahal_in_Srinagar.jpg?width=1280" alt="Pari Mahal's historic terraced garden overlooking Srinagar" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;display:block">
+        <article class="card botv-water-card">src="https://commons.wikimedia.org/wiki/Special:FilePath/Pari_Mahal_in_Srinagar.jpg?width=1280" alt="Pari Mahal's historic terraced garden overlooking Srinagar" loading="lazy" decoding="async" style="width:100%;height:220px;object-fit:cover;display:block">
           <p class="photo-credit">Photo: Tamjeed Ahmed · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Pari_Mahal_in_Srinagar.jpg" target="_blank" rel="noopener">Source</a></p>
           <div class="card-content"><h3>Pari Mahal</h3><p>A historic terraced monument above Dal Lake with panoramic views across Srinagar. Check current visiting hours.</p></div>
         </article>
@@ -295,8 +293,7 @@
   <h2>Moments worth remembering.</h2>
 
   <div class="grid">
-    <article>
-      <h3>Shikara Rides</h3>
+    <article class="botv-water-card"></h3>
       <p>Enjoy a traditional boat ride across Dal Lake.</p>
     </article>
 
@@ -330,16 +327,14 @@
       </div>
     </article>
 
-    <article class="card">
-      <div class="card-content">
+    <article class="card botv-water-card">s="card-content">
         <h3>Pahalgam</h3>
         <p>Discover rivers, pine forests and beautiful valleys.</p>
         <a href="/pahalgam-kashmir/">Explore Pahalgam ↗</a>
       </div>
     </article>
 
-    <article class="card">
-      <div class="card-content">
+    <article class="card botv-snow-card">ss="card-content">
         <h3>Sonamarg</h3>
         <p>Explore glaciers, meadows and mountain scenery.</p>
         <a href="/sonamarg-kashmir/">Explore Sonamarg ↗</a>
@@ -373,7 +368,7 @@
     
     
     
-    <article style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px"><h3>Pari Mahal</h3><p>A historic terraced monument above Dal Lake, offering a distinctive perspective over Srinagar. Check current visiting hours before setting out.</p></article>
+    <article class="botv-water-card" style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px">historic terraced monument above Dal Lake, offering a distinctive perspective over Srinagar. Check current visiting hours before setting out.</p></article>
     <article style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px"><h3>Jamia Masjid, Old Srinagar</h3><p>Explore the historic mosque and surrounding old-city lanes with a respectful, locally guided walk where possible.</p></article>
     <article style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px"><h3>Indira Gandhi Memorial Tulip Garden</h3><p>A seasonal spring attraction on the Zabarwan foothills. Bloom dates and opening periods vary each year; check the current season announcement.</p></article>
   </div>
@@ -415,5 +410,24 @@
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.8h2.5l1.2 4-1.8 1.5a15 15 0 0 0 5.8 5.8l1.5-1.8 4 1.2V17c0 1.1-.9 2-2 2A15.2 15.2 0 0 1 5 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { document.body.classList.add('botv-motion-paused'); return; }
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'botv-motion-toggle';
+  button.textContent = 'Pause motion';
+  button.setAttribute('aria-label', 'Pause decorative animations');
+  button.addEventListener('click', function () {
+    var paused = document.body.classList.toggle('botv-motion-paused');
+    button.textContent = paused ? 'Play motion' : 'Pause motion';
+    button.setAttribute('aria-label', paused ? 'Play decorative animations' : 'Pause decorative animations');
+  });
+  document.body.appendChild(button);
+})();
+</script>
+
 </body>
 </html>
