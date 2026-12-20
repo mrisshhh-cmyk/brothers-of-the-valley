@@ -247,11 +247,11 @@ footer a{color:#d6b77b}
       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yousmarg.jpg?width=1200" alt="Yusmarg meadow and mountain landscape in Kashmir" title="Yusmarg — Photo: Suhail Skindar Sofi, CC BY-SA 4.0" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';">
       <div class="place-card-content"><h3>Yusmarg</h3><p>Wide green meadows, pine-covered slopes and beautiful mountain views make Yusmarg a refreshing escape from busy town life.</p><span class="tag">Meadows · Pine forests</span><p style="font-size:11px;margin-top:10px">Photo: Suhail Skindar Sofi · <a class="text-link" href="https://commons.wikimedia.org/wiki/File:Yousmarg.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></p></div>
     </article>
-    <article class="place-card botv-snow-card">
+    <article class="place-card botv-snow-card botv-water-card">
       <div class="photo-pending">A verified Drung Waterfall photograph with a reuse licence is being sourced. No unrelated waterfall image is used here.</div>
       <div class="place-card-content"><h3>Drung Waterfall</h3><p>Near Tangmarg, Drung is known for its waterfall and dramatic winter ice formations. The amount of ice changes with temperatures and weather, so a fully frozen scene is not guaranteed on every visit.</p><span class="tag">Waterfall · Winter ice scenery</span></div>
     </article>
-    <article class="place-card botv-snow-card">
+    <article class="place-card botv-snow-card botv-water-card">
       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gogaldara_frozen_water_fountain.jpg?width=960" alt="Frozen water fountain at Gogaldara, Kashmir" title="Gogaldara — Photo: Talib kashmir, CC BY-SA 4.0" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';">
       <div class="place-card-content"><h3>Gogaldara</h3><p>A scenic mountain-area stop associated with open views and a refreshing change of pace. Confirm the exact route and local access before planning your visit.</p><span class="tag">Viewpoint · Mountain scenery</span><p style="font-size:11px;margin-top:10px">Photo: Talib kashmir · <a class="text-link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p></div>
     </article>
@@ -399,5 +399,24 @@ footer a{color:#d6b77b}
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.8h2.5l1.2 4-1.8 1.5a15 15 0 0 0 5.8 5.8l1.5-1.8 4 1.2V17c0 1.1-.9 2-2 2A15.2 15.2 0 0 1 5 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { document.body.classList.add('botv-motion-paused'); return; }
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'botv-motion-toggle';
+  button.textContent = 'Pause motion';
+  button.setAttribute('aria-label', 'Pause decorative animations');
+  button.addEventListener('click', function () {
+    var paused = document.body.classList.toggle('botv-motion-paused');
+    button.textContent = paused ? 'Play motion' : 'Pause motion';
+    button.setAttribute('aria-label', paused ? 'Play decorative animations' : 'Pause decorative animations');
+  });
+  document.body.appendChild(button);
+})();
+</script>
+
 </body>
 </html>
