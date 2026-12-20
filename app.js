@@ -74,6 +74,10 @@ function showWhatsAppLink(data) {
     "Package: " + data.package + "\n" +
     "Travel date: " + data.date + "\n" +
     "Travellers: " + data.travellers + "\n" +
+    "Hotel preference: " + (data.hotelPreference || "No preference") + "\n" +
+    "Vehicle preference: " + (data.vehiclePreference || "No preference") + "\n" +
+    "Destination / route: " + (data.destinationPreference || "Not specified") + "\n" +
+    "Travel style: " + (data.travelStyle || "Not specified") + "\n" +
     "Special requests: " + (data.notes || "None");
 
   const link = document.createElement("a");
@@ -104,7 +108,12 @@ form.addEventListener("submit", async (e) => {
     package: data.package,
     date: data.date,
     travellers: data.travellers,
-    message: data.notes || "No special requests"
+    message:
+      "Hotel preference: " + (data.hotelPreference || "No preference") + "\n" +
+      "Vehicle preference: " + (data.vehiclePreference || "No preference") + "\n" +
+      "Destination / route: " + (data.destinationPreference || "Not specified") + "\n" +
+      "Travel style: " + (data.travelStyle || "Not specified") + "\n" +
+      "Special requests: " + (data.notes || "None")
   };
 
   const submitButton = form.querySelector('button[type="submit"]');
