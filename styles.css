@@ -473,3 +473,28 @@ body.homepage .hero {
 .hidden-place-card > img { display:block; width:100%; height:220px; object-fit:cover; }
 .hidden-photo-credit { display:block; padding:7px 12px; font-size:10px; color:#dfe7df; background:#263b31; }
 .hidden-photo-credit a { color:#f1d7a8; text-decoration:underline; }
+
+
+/* BOOKING OPTIONS, TRANSPARENT QUOTES AND TRAVELLER FAQ */
+.booking-upgrades{background:#f1f3ed}
+.service-option-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:35px}
+.service-option{background:#fff;padding:26px 22px;border:1px solid #e7e9e1;border-bottom:3px solid #b79a68}
+.service-option>span{font-size:9px;letter-spacing:1.5px;color:#9b8059;font-weight:700}
+.service-option h3{font:500 22px "Playfair Display",serif;color:#263b31;margin:18px 0 10px}
+.service-option p{font-size:13px;line-height:1.75;color:#68736c;min-height:112px}
+.service-option a{display:inline-block;margin-top:12px;color:#176b48;font-size:12px;font-weight:700}
+.quote-checklist{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-top:48px;padding:34px;background:#263b31;color:#f8f7f2}
+.quote-checklist .eyebrow{color:#d5c09d}
+.quote-checklist h3,.booking-faq h3{font:500 clamp(25px,3vw,36px) "Playfair Display",serif;margin:0 0 12px}
+.quote-checklist p{font-size:13px;line-height:1.8;color:#e1e7e0;margin:0}
+.quote-checklist ul{margin:0;padding-left:20px}
+.quote-checklist li{font-size:12px;line-height:1.8;padding:4px 0;color:#f2f3ef}
+.booking-faq{margin-top:55px}
+.booking-faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.booking-faq details{background:#fff;border:1px solid #e5e8e0;padding:18px 20px}
+.booking-faq summary{cursor:pointer;color:#263b31;font-size:13px;font-weight:700;line-height:1.5}
+.booking-faq details p{font-size:12px;line-height:1.75;color:#68736c;margin:12px 0 0}
+.booking-form select{display:block;width:100%;margin-top:8px;padding:13px;border:1px solid #deded5;background:transparent;font:12px "DM Sans";color:#263b31;border-radius:0}
+@media(max-width:900px){.service-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.quote-checklist,.booking-faq-grid{grid-template-columns:1fr}.quote-checklist{padding:25px 20px}.service-option p{min-height:0}}
+@media(max-width:480px){.service-option-grid{grid-template-columns:1fr}.service-option{padding:23px}.booking-upgrades{padding-left:6%;padding-right:6%}}
