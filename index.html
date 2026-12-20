@@ -694,7 +694,9 @@
 
 </article>
 
-<article class="journey-card botv-snow-card">ps://commons.wikimedia.org/wiki/Special:FilePath/Majestic_snow_capped_mountains_at_Gulmarg%2C_Kashmir%2C_India.jpg?width=1280" alt="Snow-capped mountains of Gulmarg, Kashmir">
+<article class="journey-card">
+
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Majestic_snow_capped_mountains_at_Gulmarg%2C_Kashmir%2C_India.jpg?width=1280" alt="Snow-capped mountains of Gulmarg, Kashmir">
 <small class="photo-credit-overlay">Photo: Viwa2612 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small>
 
 <div class="journey-body">
@@ -960,7 +962,8 @@
       </div>
     </article>
 
-    <article class="card botv-water-card">s="card-content">
+    <article class="card">
+      <div class="card-content">
         <h3>Srinagar</h3>
         <p>Discover Dal Lake, Mughal Gardens and iconic Kashmir scenery.</p>
       </div>
@@ -1057,25 +1060,6 @@
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.8h2.5l1.2 4-1.8 1.5a15 15 0 0 0 5.8 5.8l1.5-1.8 4 1.2V17c0 1.1-.9 2-2 2A15.2 15.2 0 0 1 5 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </div>
-
-<script>
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { document.body.classList.add('botv-motion-paused'); return; }
-  var button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'botv-motion-toggle';
-  button.textContent = 'Pause motion';
-  button.setAttribute('aria-label', 'Pause decorative animations');
-  button.addEventListener('click', function () {
-    var paused = document.body.classList.toggle('botv-motion-paused');
-    button.textContent = paused ? 'Play motion' : 'Pause motion';
-    button.setAttribute('aria-label', paused ? 'Play decorative animations' : 'Pause decorative animations');
-  });
-  document.body.appendChild(button);
-})();
-</script>
-
 </body>
 
 </html>
