@@ -344,7 +344,7 @@
   <link rel="stylesheet" href="/motion.css?v=1">
 </head>
 
-<body>
+<body class="botv-water-scene">
 
 <header>
   <div class="container nav">
@@ -455,7 +455,7 @@
 
       
         <article class="card"><div class="card-content"><h3>Tangnar</h3><p>A scenic forest-and-meadow stretch on the approach to Doodhpathri, with small valleys and deodar and pine-covered slopes.</p></div></article>
-        <article class="card"><div class="card-content"><h3>Mujpathri</h3><p>A small hamlet near the Shaliganga, known for its quiet riverside and meadow setting. Ask locally about the best access.</p></div></article>
+        <article class="card botv-water-card">-content"><h3>Mujpathri</h3><p>A small hamlet near the Shaliganga, known for its quiet riverside and meadow setting. Ask locally about the best access.</p></div></article>
         <article class="card"><div class="card-content"><h3>Palmaidan</h3><p>An open grazing meadow with boulders, forest edges and a seasonal pastoral atmosphere.</p></div></article>
         <article class="card"><div class="card-content"><h3>Diskhal</h3><p>A higher meadow reached by a longer trek from the Shaliganga area. Plan with an experienced local guide and check weather and route conditions.</p></div></article>
       </div>
@@ -564,7 +564,7 @@
   <p>The wider Doodhpathri area includes smaller meadows, forested slopes and hamlets. These are not all roadside stops; ask a local guide about route, time and current access.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
     <article style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px"><h3>Tangnar</h3><p>A scenic forest-and-meadow stretch on the approach to Doodhpathri, with small valleys and deodar and pine-covered slopes.</p></article>
-    <article style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px"><h3>Mujpathri</h3><p>A small hamlet near the Shaliganga, known for its quiet riverside and meadow setting. Access may involve a walk or locally arranged pony ride.</p></article>
+    <article class="botv-water-card" style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px">mall hamlet near the Shaliganga, known for its quiet riverside and meadow setting. Access may involve a walk or locally arranged pony ride.</p></article>
     <article style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px"><h3>Palmaidan</h3><p>An open grazing meadow with large boulders, forest edges and a seasonal pastoral atmosphere. It is a wider-area excursion, so confirm local route conditions.</p></article>
     <article style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px"><h3>Diskhal</h3><p>A higher meadow reached by a longer trek from the Shaliganga area, with views towards the surrounding mountain landscape. Plan with an experienced local guide and suitable footwear.</p></article>
     <article style="padding:18px;border:1px solid rgba(120,140,120,.3);border-radius:14px"><h3>Tosa Maidan</h3><p>A vast highland meadow in the wider Budgam region. Treat it as a separate excursion and confirm the approved route and current local access before travel.</p></article>
@@ -609,6 +609,25 @@
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.8h2.5l1.2 4-1.8 1.5a15 15 0 0 0 5.8 5.8l1.5-1.8 4 1.2V17c0 1.1-.9 2-2 2A15.2 15.2 0 0 1 5 5.8c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </div>
+
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { document.body.classList.add('botv-motion-paused'); return; }
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'botv-motion-toggle';
+  button.textContent = 'Pause motion';
+  button.setAttribute('aria-label', 'Pause decorative animations');
+  button.addEventListener('click', function () {
+    var paused = document.body.classList.toggle('botv-motion-paused');
+    button.textContent = paused ? 'Play motion' : 'Pause motion';
+    button.setAttribute('aria-label', paused ? 'Play decorative animations' : 'Pause decorative animations');
+  });
+  document.body.appendChild(button);
+})();
+</script>
 
 </body>
 </html>
